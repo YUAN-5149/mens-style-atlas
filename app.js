@@ -5,7 +5,7 @@ let favorites=new Set(),category="全部",visible=[],toastTimer;
 try{const saved=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(saved))favorites=new Set(saved.filter(id=>LOOKS.some(l=>l.id===id)));}catch{}
 const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.8a5.4 5.4 0 0 0-7.6 0L12 5.7l-.9-.9a5.4 5.4 0 0 0-7.6 7.6L12 21l8.5-8.6a5.4 5.4 0 0 0 0-7.6Z"/></svg>';
 function photo(look, clickable = true) {
-  const image = `<img src="assets/portraits/${look.id}.webp" alt="${look.title}全身穿搭：${look.items.join('、')}" loading="lazy">`;
+  const image = `<img src="assets/portraits/${look.id}.webp?v=3" alt="${look.title}全身穿搭：${look.items.join('、')}" loading="lazy">`;
   return clickable
     ? `<button class="look-photo" data-detail="${look.id}" aria-label="查看${look.title}">${image}</button>`
     : `<div class="look-photo">${image}</div>`;
