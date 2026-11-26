@@ -1,9 +1,9 @@
 "use strict";
 const BOARDS={
-hoodie:{title:"帽T穿搭提案",src:"assets/hoodie.webp",y:108,category:"帽T",en:"HOODIE"},
-knit:{title:"毛衣穿搭提案",src:"assets/knit.webp",y:86,category:"毛衣",en:"KNITWEAR"},
-denim:{title:"丹寧襯衫穿搭提案",src:"assets/denim.webp",y:82,category:"丹寧",en:"DENIM"},
-workwear:{title:"工裝穿搭提案",src:"assets/workwear.png",y:90,category:"工裝",en:"WORKWEAR"}};
+hoodie:{title:"帽T穿搭提案",src:"assets/hoodie.webp",category:"帽T",en:"HOODIE"},
+knit:{title:"毛衣穿搭提案",src:"assets/knit.webp",category:"毛衣",en:"KNITWEAR"},
+denim:{title:"丹寧襯衫穿搭提案",src:"assets/denim.webp",category:"丹寧",en:"DENIM"},
+workwear:{title:"工裝穿搭提案",src:"assets/workwear.png",category:"工裝",en:"WORKWEAR"}};
 const COLOR_MAP={"藏藍":"#25334b","灰":"#80817d","黑":"#292b2a","米白":"#e6e1d7","卡其":"#b19b7e","軍綠":"#5e6650","酒紅":"#6c303c","棕":"#765d48","丹寧藍":"#607d97"};
 const RAW=[
 ["workwear",0,"經典工裝風","戶外工裝",["日常休閒","戶外出遊"],["卡其","軍綠","米白","棕"],["卡其工裝外套","白色素T","軍綠工裝長褲","棕色工裝靴"],"用挺版外套搭配直筒工裝褲，保留活動空間。以白T提亮，讓軍綠與卡其不顯沉重。","秋冬"],
@@ -27,4 +27,4 @@ const RAW=[
 ["hoodie",4,"冬季保暖風","美式休閒",["日常休閒","戶外出遊"],["棕","米白","藏藍"],["棕色鋪棉背心","米白帽T","深藍牛仔褲","白鞋"],"鋪棉背心與帽T形成舒適層次，米白呼應白鞋。依實際氣溫增減保暖衣物。","冬季"],
 ["denim",4,"質感輕熟度假風","成熟質感",["戶外出遊","約會聚餐"],["丹寧藍","米白","卡其"],["淺至中藍丹寧襯衫","米白直筒長褲","麂皮樂福鞋"],"淺藍與米白營造輕盈感，襯衫領口自然敞開。搭配樂福鞋，呈現從容的度假風格。","春秋"]
 ];
-const LOOKS=RAW.map(([board,col,title,style,occasions,colors,items,note,season])=>({id:board+"-"+col,board,col,title,style,occasions,colors,items,note,season,category:BOARDS[board].category,x:[8,323,631,939,1235][col]}));
+const LOOKS=RAW.map(([board,col,title,style,occasions,colors,items,note,season])=>({id:board+"-"+col,board,col,title,style,occasions,colors,items,note,season,category:BOARDS[board].category}));
