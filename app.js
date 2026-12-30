@@ -6,7 +6,7 @@ try{const arr=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(arr))
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const allLooks=()=>[...LOOKS,...personal.outfits];
 const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.8a5.4 5.4 0 0 0-7.6 0L12 5.7l-.9-.9a5.4 5.4 0 0 0-7.6 7.6L12 21l8.5-8.6a5.4 5.4 0 0 0 0-7.6Z"/></svg>';
-const types=["毛衣","襯衫","丹寧襯衫","帽T","T恤","Polo衫","工裝外套","丹寧外套","西裝外套","大衣","背心","機能外套","短外套","牛仔褲","卡其褲","工裝褲","西裝褲","休閒褲","直筒褲","短褲","白色球鞋","樂福鞋","德比鞋","皮鞋","工裝靴","切爾西靴","登山鞋","運動鞋","其他"];
+const types=["毛衣","襯衫","丹寧襯衫","帽T","T恤","Polo衫","工裝外套","丹寧外套","西裝外套","大衣","背心","機能外套","短外套","教練外套","短風衣","哈靈頓夾克","針織衫","牛仔褲","卡其褲","工裝褲","西裝褲","休閒褲","直筒褲","短褲","白色球鞋","樂福鞋","德比鞋","皮鞋","工裝靴","切爾西靴","登山鞋","運動鞋","其他"];
 const occasions=["日常休閒","上班通勤","約會聚餐","戶外出遊","正式場合","旅行"];
 const seasons=["四季適用","春季","夏季","秋季","冬季","春秋","秋冬"];
 Object.assign(COLOR_MAP,{"白":"#f8f7f1","橄欖綠":"#525a3f","淺藍":"#b1c3d3","其他":"#bdbdbd"});
@@ -43,7 +43,7 @@ function toggle(id){
 }
 function seasonMatches(l,s){return !s||l.season==="四季適用"||l.season.includes(s[0]);}
 function syncOptions(){
- const list=allLooks(),cats=[...new Set(list.map(l=>l.category))],base=["帽T","毛衣","丹寧","工裝"];
+ const list=allLooks(),cats=[...new Set(list.map(l=>l.category))],base=["帽T","毛衣","丹寧","工裝","夏日清爽","日系城市","輕熟紳士"];
  const allCats=["全部",...base,...cats.filter(x=>!base.includes(x))];
  if(!allCats.includes(category))category="全部";
  const tabs=$(".category-tabs");tabs.innerHTML=allCats.map(c=>`<button data-category="${esc(c)}" class="${c===category?"active":""}" aria-pressed="${c===category}">${esc(c==="全部"?"全部穿搭":c+"系列")} <span>${c==="全部"?list.length:list.filter(l=>l.category===c).length}</span></button>`).join("");
@@ -126,7 +126,7 @@ document.addEventListener("click",e=>{
  if(d.save)return toggle(d.save);
  if(d.detail)return openDetail(d.detail);
  if(d.copyLook)return copyLook(d.copyLook);
- if(d.category){setCategory(d.category);if(b.classList.contains("series-card"))$(".category-tabs").scrollIntoView({behavior:"smooth",block:"start"});return;}
+ if(d.category){if(b.classList.contains("series-card"))reset();setCategory(d.category);if(b.classList.contains("series-card"))$(".category-tabs").scrollIntoView({behavior:"smooth",block:"start"});return;}
  if(d.board){const board=BOARDS[d.board];$("#board-title").textContent=board.title;$("#board-image").src=board.src;$("#board-image").alt=board.title;$("#board-original").href=board.src;$("#board-dialog").showModal();return;}
  if(d.editLook)return openEditor(d.editLook);
  if(d.deleteLook)return removeItem("look",d.deleteLook);
