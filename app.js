@@ -149,4 +149,4 @@ function expandPersonal(){if(["#personal-tools","#management"].includes(location
 window.addEventListener("hashchange",expandPersonal);expandPersonal();
 initForms();syncOptions();render();renderCustom();
 Storage.get().then(p=>{personal=p;ready=true;syncOptions();render();renderCustom();document.dispatchEvent(new Event("atlas:personal-updated"));}).catch(()=>{$("#storage-status").textContent="目前瀏覽器無法使用 IndexedDB，原始圖鑑仍可正常瀏覽，個人資料功能暫不可用。";});
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+
