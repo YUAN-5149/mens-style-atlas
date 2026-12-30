@@ -9,7 +9,7 @@ const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.8a5.4 
 const types=["毛衣","襯衫","丹寧襯衫","帽T","T恤","Polo衫","工裝外套","丹寧外套","西裝外套","大衣","背心","機能外套","短外套","牛仔褲","卡其褲","工裝褲","西裝褲","休閒褲","直筒褲","短褲","白色球鞋","樂福鞋","德比鞋","皮鞋","工裝靴","切爾西靴","登山鞋","運動鞋","其他"];
 const occasions=["日常休閒","上班通勤","約會聚餐","戶外出遊","正式場合","旅行"];
 const seasons=["四季適用","春季","夏季","秋季","冬季","春秋","秋冬"];
-Object.assign(COLOR_MAP,{"白":"#f8f7f1","橄欖綠":"#525a3f","其他":"#bdbdbd"});
+Object.assign(COLOR_MAP,{"白":"#f8f7f1","橄欖綠":"#525a3f","淺藍":"#b1c3d3","其他":"#bdbdbd"});
 const colors=Object.keys(COLOR_MAP);
 const normal=v=>String(v??"").normalize("NFKC").toLowerCase().replace(/連帽t/g,"帽t").replace(/素t(恤)?|t恤|長袖t|排汗t/g,"t").replace(/色/g,"").replace(/長褲/g,"褲").replace(/休閒鞋|球鞋|運動鞋/g,"球鞋").replace(/深藍/g,"藏藍").replace(/灰色|炭灰|深灰/g,"灰").replace(/軍綠色/g,"軍綠").replace(/\s+/g,"");
 const words=v=>String(v).split(/[\s＋+、,，／/]+/).map(normal).filter(Boolean);
