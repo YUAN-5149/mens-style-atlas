@@ -1,7 +1,7 @@
 "use strict";
 const Storage = (() => {
   let promise;
-  const empty = () => ({wardrobe:[], outfits:[]});
+  const empty = () => ({wardrobe:[], outfits:[], products:[], plans:[]});
   function db() {
     if (!promise) promise = new Promise((resolve, reject) => {
       const req = indexedDB.open("mens-style-atlas-personal", 1);
@@ -15,7 +15,7 @@ const Storage = (() => {
     const conn = await db();
     return new Promise((resolve, reject) => {
       const req = conn.transaction("state").objectStore("state").get("personal");
-      req.onsuccess = () => resolve(req.result || empty());
+      req.onsuccess = () => resolve({...empty(),...(req.result || {})});
       req.onerror = () => reject(req.error);
     });
   }
