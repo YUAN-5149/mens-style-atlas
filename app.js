@@ -41,9 +41,10 @@ function toggle(id){
  if($("#detail").open){const b=$("#detail-body [data-save]");if(b&&b.dataset.save===id){b.textContent=favorites.has(id)?"已收藏 · 取消收藏":"收藏這套穿搭";b.setAttribute("aria-pressed",String(favorites.has(id)));}}
  toast(ok?(favorites.has(id)?"已加入我的收藏":"已取消收藏"):"瀏覽器無法保存收藏，本次開啟期間仍可使用。");
 }
+function colorMatches(l,c){return !c||l.colors.includes(c)||(c==="灰"&&l.colors.includes("銀灰"));}
 function seasonMatches(l,s){return !s||l.season==="四季適用"||l.season.includes(s[0]);}
 function syncOptions(){
- const list=allLooks(),cats=[...new Set(list.map(l=>l.category))],base=["帽T","毛衣","丹寧","工裝","夏日清爽","日系城市","輕熟紳士"];
+ const list=allLooks(),cats=[...new Set(list.map(l=>l.category))],base=["帽T","毛衣","丹寧","工裝","夏日清爽","日系城市","輕熟紳士","銀灰色西裝外套"];
  const allCats=["全部",...base,...cats.filter(x=>!base.includes(x))];
  if(!allCats.includes(category))category="全部";
  const tabs=$(".category-tabs");tabs.innerHTML=allCats.map(c=>`<button data-category="${esc(c)}" class="${c===category?"active":""}" aria-pressed="${c===category}">${esc(c==="全部"?"全部穿搭":c+"系列")} <span>${c==="全部"?list.length:list.filter(l=>l.category===c).length}</span></button>`).join("");
@@ -55,7 +56,7 @@ function syncOptions(){
 }
 function filtered(){
  const q=words($("#search").value),s=$("#style-filter").value,o=$("#occasion-filter").value,c=$("#color-filter").value,se=$("#season-filter").value,t=$("#item-filter").value,only=$("#saved-only").checked;
- return allLooks().filter(l=>(category==="全部"||l.category===category)&&(!s||l.style===s)&&(!o||l.occasions.includes(o))&&(!c||l.colors.includes(c))&&seasonMatches(l,se)&&(!t||l.items.some(i=>itemMatches(i,t)))&&(!only||favorites.has(l.id))&&q.every(term=>normal([l.title,l.style,l.category,l.season,...l.items,...l.colors,...l.occasions].join(" ")).includes(term)));
+ return allLooks().filter(l=>(category==="全部"||l.category===category)&&(!s||l.style===s)&&(!o||l.occasions.includes(o))&&colorMatches(l,c)&&seasonMatches(l,se)&&(!t||l.items.some(i=>itemMatches(i,t)))&&(!only||favorites.has(l.id))&&q.every(term=>normal([l.title,l.style,l.category,l.season,...l.items,...l.colors,...l.occasions].join(" ")).includes(term)));
 }
 function card(l){
  const title=esc(l.title),id=esc(l.id),saved=favorites.has(l.id),b=BOARDS[l.board], palette=l.colors.filter(c=>COLOR_MAP[c]).slice(0,4);
