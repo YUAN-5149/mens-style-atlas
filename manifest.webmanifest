@@ -1,11 +1,64 @@
 {
- "name":"男士穿搭圖鑑｜STYLE ATLAS",
- "short_name":"穿搭圖鑑",
- "lang":"zh-TW",
- "start_url":"./",
- "scope":"./",
- "display":"standalone",
- "background_color":"#f5f2ea",
- "theme_color":"#24364d",
- "icons":[{"src":"assets/icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"assets/icons/icon-512.png","sizes":"512x512","type":"image/png"}]
+  "name": "男士穿搭圖鑑｜STYLE ATLAS",
+  "short_name": "穿搭圖鑑",
+  "lang": "zh-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ea",
+  "theme_color": "#24364d",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "./",
+  "description": "完整男士穿搭圖鑑、風格靈感與收藏，支援離線瀏覽。",
+  "categories": [
+    "lifestyle",
+    "reference"
+  ],
+  "dir": "ltr",
+  "shortcuts": [
+    {
+      "name": "完整穿搭圖鑑",
+      "short_name": "穿搭圖鑑",
+      "url": "./#catalog",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "穿搭靈感",
+      "url": "./#studio",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "完整樣板",
+      "url": "./#boards",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
 }
