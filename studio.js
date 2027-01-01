@@ -37,7 +37,7 @@ const Studio=(()=>{
    return {l,score:checks.filter(([,test])=>test()).length,total:checks.length};
  }
  function choose(looks,p,from=0){
-   const latest=["silver","summer","cityboy","tailored"];
+   const latest=["americana","japan","silver","summer","cityboy","tailored"];
    const preferred=filters.some(k=>Boolean(p[k]))?looks:[...latest.map(b=>looks.find(l=>l.board===b&&l.col===0)).filter(Boolean),...looks.filter(l=>!(latest.includes(l.board)&&l.col===0))];
    const ranked=preferred.map(l=>rank(l,p)).sort((a,b)=>b.score-a.score);
    const exact=ranked.filter(x=>x.score===x.total);
